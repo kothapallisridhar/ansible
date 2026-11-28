@@ -2,14 +2,27 @@
   hosts: frontend
   become: yes # sudo access
   tasks:
-  - name: install nginx server
-    ansible.builtin.package:
-      name: nginx
-      state: present
+    - name: install nginx
+      package:
+        name: nginx
+        state: present
+    - name: run nginx server
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+# - name: nginx install and run
+#   hosts: frontend
+#   become: yes # sudo access
+#   tasks:
+#   - name: install nginx server
+#     ansible.builtin.package:
+#       name: nginx
+#       state: present
 
-  - name: run nginx server
-    ansible.builtin.service:
-      name: nginx
-      state: started
-      enabled: yes
+#   - name: run nginx server
+#     ansible.builtin.service:
+#       name: nginx
+#       state: started
+#       enabled: yes
 
