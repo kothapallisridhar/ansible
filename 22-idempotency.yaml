@@ -1,0 +1,8 @@
+- name: create user
+  become: yes
+  hoste: local
+  connection: local
+  tasks:
+    - name: create expense user
+      user:
+        name: expense # useradd expense
